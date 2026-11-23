@@ -36,6 +36,8 @@ mod board;
 mod esp_plugins;
 #[cfg(feature = "esp-test-offscreen")]
 mod esp_test_offscreen;
+#[cfg(all(feature = "demo-threebody", not(feature = "esp-test-offscreen")))]
+mod three_body;
 
 #[cfg(not(feature = "esp-test-offscreen"))]
 use board::{H, St7735, W};
@@ -316,7 +318,6 @@ fn run_normal() -> ! {
 
         #[cfg(feature = "demo-threebody")]
         {
-            use mirui::gallery::demos::three_body;
             #[cfg(not(any(feature = "demo-hidpi-downscale", feature = "demo-hidpi-upscale")))]
             let (n_bodies, eq) = (3, mirui::types::Fixed::from_int(30));
             #[cfg(feature = "demo-hidpi-downscale")]
@@ -344,12 +345,8 @@ fn run_normal() -> ! {
         #[cfg(feature = "demo-particles")]
         {
             use mirui::gallery::demos::particles;
-            app.add_system(particles::particle_bounds_system::system());
-            app.add_system(particles::particle_system::system());
-            app.add_system(particles::pulse_ring_system::system());
-            app.add_system(particles::bar_system::system());
             let parent = app.spawn_root().id();
-            app.compose(parent, particles::build_widgets());
+            particles::install(&mut app, parent);
         }
 
         #[cfg(feature = "demo-flipcard")]
@@ -435,7 +432,9 @@ fn run_normal() -> ! {
         {
             use mirui::gallery::demos::butterfly;
             app.with_widget(butterfly::butterfly_view());
-            app.add_system(butterfly::butterfly_anim_system::system());
+            app.add_system(butterfly::Flap::system())
+                .add_system(butterfly::DriftX::system())
+                .add_system(butterfly::DriftY::system());
             let parent = app.spawn_root().id();
             app.compose(parent, butterfly::build_widgets());
         }
