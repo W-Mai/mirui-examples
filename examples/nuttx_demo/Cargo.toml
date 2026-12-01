@@ -23,7 +23,7 @@ libc = { version = "0.2", default-features = false }
 nuttx = { git = "https://github.com/no1wudi/nuttx-rs.git", branch = "master" }
 
 # Local development against a sibling mirui checkout: uncomment to build
-# against ../../../miru instead of the git source above.
+# against ../../../mirui instead of the git source above.
 # [patch."https://github.com/W-Mai/mirui.git"]
-# mirui = { path = "../../../miru" }
-# mirui-macros = { path = "../../../miru/mirui-macros" }
+# mirui = { path = "../../../mirui" }
+# mirui-macros = { path = "../../../mirui/mirui-macros" }

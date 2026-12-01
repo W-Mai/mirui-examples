@@ -3,7 +3,7 @@
   <img src="assets/readme-hero-light.svg" alt="Mirui hardware examples featuring ESP32-C3 Chord Prompter and NuttX Widget Workbench" width="1280" />
 </picture>
 
-[Mirui](https://github.com/W-Mai/mirui) · [Examples](#examples) · [Wiring](#esp32-c3-wiring) · [Quick start](#esp32-c3-quick-start) · [Demos](#demo-features)
+[Mirui](https://github.com/W-Mai/mirui) · [Docs](https://mirui.rs/docs/porting.html) · [Quickstart](https://mirui.rs/docs/quickstart.html) · [Examples](#examples) · [Wiring](#esp32-c3-wiring) · [Quick start](#esp32-c3-quick-start) · [Demos](#demo-features)
 
 ## Examples
 
@@ -136,7 +136,7 @@ The check requires two tick reports with completed SPI flushes. Check the physic
 
 ## Local Mirui development
 
-By default this repo pulls `mirui` and `mirui-macros` from their published git source — anyone can `git clone` and `cargo build` without a sibling mirui checkout. To work against an unpublished mirui working tree (e.g. while iterating on framework code in `../miru`), edit the workspace-level `.cargo/config.toml` and uncomment the `paths` override at the bottom of the file. The exact paths depend on your layout; the defaults assume mirui sits next to this repo.
+By default this repo pulls `mirui` and `mirui-macros` from their published git source — anyone can `git clone` and `cargo build` without a sibling mirui checkout. To work against an unpublished mirui working tree (e.g. while iterating on framework code in `../mirui`), edit the workspace-level `.cargo/config.toml` and uncomment the `paths` override at the bottom of the file. The exact paths depend on your layout; the defaults assume mirui sits next to this repo.
 
 After editing, tell git to ignore your local changes to that file so they don't get committed by accident:
 
