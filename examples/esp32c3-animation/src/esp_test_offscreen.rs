@@ -90,7 +90,7 @@ fn build_form_app() -> (TestApp, Entity, Entity, Entity) {
         world,
         Some(enable_row),
         Style {
-            text_color: ThemedColor::Token(ColorToken::OnSurface),
+            text_color: Some(ThemedColor::Token(ColorToken::OnSurface)),
             layout: LayoutStyle {
                 grow: Fixed::ONE,
                 ..Default::default()
