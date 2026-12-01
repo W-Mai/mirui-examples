@@ -860,8 +860,8 @@ checksum = "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
 
 [[package]]
 name = "mirui"
-version = "0.57.0"
-source = "git+https://github.com/W-Mai/mirui.git#390aefa67d80947d86b2259b5980c1431a842655"
+version = "0.58.0"
+source = "git+https://github.com/W-Mai/mirui.git#b169f7632427454b8b171a90d9e390faa9443b8f"
 dependencies = [
  "critical-section",
  "hashbrown 0.15.5",
@@ -888,8 +888,8 @@ dependencies = [
 
 [[package]]
 name = "mirui-macros"
-version = "0.57.0"
-source = "git+https://github.com/W-Mai/mirui.git#390aefa67d80947d86b2259b5980c1431a842655"
+version = "0.58.0"
+source = "git+https://github.com/W-Mai/mirui.git#b169f7632427454b8b171a90d9e390faa9443b8f"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -899,8 +899,8 @@ dependencies = [
 
 [[package]]
 name = "mirx"
-version = "0.57.0"
-source = "git+https://github.com/W-Mai/mirui.git#390aefa67d80947d86b2259b5980c1431a842655"
+version = "0.58.0"
+source = "git+https://github.com/W-Mai/mirui.git#b169f7632427454b8b171a90d9e390faa9443b8f"
 dependencies = [
  "ttf-parser",
  "wide",
