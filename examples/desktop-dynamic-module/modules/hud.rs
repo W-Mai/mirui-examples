@@ -1,3 +1,29 @@
+const BTN_PRIMARY: StylePreset<Button> = style! {
+    normal_color: ColorToken::Primary,
+    pressed_color: ColorToken::Secondary,
+    text_color: ColorToken::OnPrimary,
+    border_radius: 8,
+    font_size: 13,
+};
+
+const BTN_NEUTRAL: StylePreset<Button> = style! {
+    normal_color: ColorToken::SurfaceVariant,
+    pressed_color: ColorToken::Outline,
+    text_color: ColorToken::OnSurface,
+    border: (ColorToken::Outline, 1),
+    border_radius: 8,
+    font_size: 13,
+};
+
+const BTN_GHOST: StylePreset<Button> = style! {
+    normal_color: ColorToken::Surface,
+    pressed_color: ColorToken::SurfaceVariant,
+    text_color: ColorToken::OnSurfaceVariant,
+    border: (ColorToken::Outline, 1),
+    border_radius: 8,
+    font_size: 13,
+};
+
 #[model(export)]
 pub struct Telemetry {
     #[observe]
@@ -38,7 +64,13 @@ pub fn panel(t: model!(Telemetry)) {
             id: "hud_root",
             width: Dimension::FULL,
             height: Dimension::FULL,
-            padding: Padding::all(18),
+            padding: @(id(hud_root).width) {
+                if hud_root.width < Fixed::from_int(360) {
+                    Padding::all(12)
+                } else {
+                    Padding::all(18)
+                }
+            },
             row_gap: 12,
             bg_color: ColorToken::Surface
         ) {
@@ -50,14 +82,15 @@ pub fn panel(t: model!(Telemetry)) {
                 Text (
                     id: "hud_title",
                     "MIRVM HOT-RELOAD HUD",
-                    font_size: 16,
+                    font_size: 15,
                     text_color: ColorToken::OnSurface
                 )
                 Text (
                     id: "hud_mode",
-                    text: ${ if t.sport_mode() { "SPORT" } else { "STREET" } },
+                    capacity: 12,
                     font_size: 13,
-                    text_color: ColorToken::Primary
+                    text_color: ColorToken::Primary,
+                    ${ if t.sport_mode() { "SPORT" } else { "STREET" } }
                 )
             }
 
@@ -73,9 +106,18 @@ pub fn panel(t: model!(Telemetry)) {
             ) {
                 Text (
                     id: "hud_rpm",
-                    text: ${ format!("{} RPM", t.rpm()) },
-                    font_size: 32,
-                    text_color: ColorToken::OnSurface
+                    capacity: 16,
+                    font_size: @(id(hud_root).width) {
+                        if hud_root.width < Fixed::from_int(320) {
+                            24_u16
+                        } else if hud_root.width > Fixed::from_int(560) {
+                            42_u16
+                        } else {
+                            32_u16
+                        }
+                    },
+                    text_color: ColorToken::OnSurface,
+                    ${ format_args!("{} RPM", t.rpm()) }
                 )
                 Text (
                     "Edit modules/hud.rs and run `mircc compile modules/hud.rs` to hot-reload without losing RPM.",
@@ -85,45 +127,13 @@ pub fn panel(t: model!(Telemetry)) {
             }
 
             Row (width: Dimension::FULL, column_gap: 10) {
-                Button (
-                    id: "btn_rev",
-                    grow: 1.0,
-                    height: 36,
-                    normal_color: ColorToken::Primary,
-                    pressed_color: ColorToken::Secondary,
-                    text_color: ColorToken::OnPrimary,
-                    border_radius: 8,
-                    font_size: 13,
-                    "+400 RPM"
-                ) on Tap {
+                Button (id: "btn_rev", style: BTN_PRIMARY, grow: 1.2, height: 36, "+400 RPM") on Tap {
                     t.rev_up();
                 }
-                Button (
-                    id: "btn_mode",
-                    grow: 1.0,
-                    height: 36,
-                    normal_color: ColorToken::SurfaceVariant,
-                    pressed_color: ColorToken::Outline,
-                    text_color: ColorToken::OnSurface,
-                    border: (ColorToken::Outline, 1),
-                    border_radius: 8,
-                    font_size: 13,
-                    "Mode"
-                ) on Tap {
+                Button (id: "btn_mode", style: BTN_NEUTRAL, grow: 1.0, height: 36, "Mode") on Tap {
                     t.toggle_mode();
                 }
-                Button (
-                    id: "btn_reset",
-                    grow: 1.0,
-                    height: 36,
-                    normal_color: ColorToken::Surface,
-                    pressed_color: ColorToken::SurfaceVariant,
-                    text_color: ColorToken::OnSurfaceVariant,
-                    border: (ColorToken::Outline, 1),
-                    border_radius: 8,
-                    font_size: 13,
-                    "Reset"
-                ) on Tap {
+                Button (id: "btn_reset", style: BTN_GHOST, grow: 1.0, height: 36, "Reset") on Tap {
                     t.reset();
                 }
             }
