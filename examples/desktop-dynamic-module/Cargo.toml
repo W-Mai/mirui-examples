@@ -1,0 +1,9 @@
+[package]
+name = "mirui-desktop-dynamic-module"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+mirui = { version = "0.59", features = ["wgpu"] }
+mirvm = { version = "0.59", features = ["std"] }

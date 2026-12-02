@@ -7,6 +7,7 @@
 
 ## Examples
 
+- **[Desktop Dynamic Module](examples/desktop-dynamic-module/README.md)** · Published crates.io `mirui 0.59` + `mirvm 0.59` + `mircc` hot-reload host preserving exported model state across `.mirx` reloads.
 - **[ESP32-C3 Animation](examples/esp32c3-animation/)** · Gallery demos, dirty-region rendering, input timelines, curve text, effects and performance probes. [Build and flash](#esp32-c3-quick-start).
 - **[ESP32-C3 Chord Prompter](examples/esp32c3-chord-prompter/README.md)** · Browser BLE song uploads, chord prompting and beat-aligned controls.
 - **[NuttX Widgets](examples/nuttx_demo/README.md)** · Framebuffer, touch and keyboard integration with partial refresh and RGB565/RGBA8888 support. The reference target is `rv-virt:fb` with QEMU virtio-gpu.
