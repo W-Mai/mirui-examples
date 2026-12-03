@@ -1,3 +1,5 @@
+use mirui::prelude::*;
+
 const BTN_PRIMARY: StylePreset<Button> = style! {
     normal_color: ColorToken::Primary,
     pressed_color: ColorToken::Secondary,
@@ -57,6 +59,22 @@ impl Telemetry {
     }
 }
 
+#[event]
+fn select_mode(telemetry: model!(Telemetry)) {
+    telemetry.toggle_mode();
+}
+
+#[animate(component = Pulse, export)]
+fn pulse(value: motion!(), style: component!(mut Style)) {
+    style.layout.width = Dimension::Px(value);
+}
+
+#[install(export)]
+pub fn setup(app: &mut Setup<'_>) {
+    app.with_style_sheet(StyleSheet::new().class("hud_card", style!(border_radius: 12)));
+    app.add_system(Pulse::system());
+}
+
 #[compose(export)]
 pub fn panel(t: model!(Telemetry)) {
     ui! {
@@ -78,31 +96,39 @@ pub fn panel(t: model!(Telemetry)) {
                 width: Dimension::FULL,
                 justify: JustifyContent::SpaceBetween,
                 align: AlignItems::Center
-            ) {
+            ) [TransformOrigin::CENTRE] {
                 Text (
                     id: "hud_title",
                     "MIRVM HOT-RELOAD HUD",
                     font_size: 15,
                     text_color: ColorToken::OnSurface
                 )
-                Text (
-                    id: "hud_mode",
-                    capacity: 12,
-                    font_size: 13,
-                    text_color: ColorToken::Primary,
-                    ${ if t.sport_mode() { "SPORT" } else { "STREET" } }
-                )
+                Row (
+                    padding: Padding::hv(8, 4),
+                    border_radius: 6,
+                    bg_color: ${ if t.sport_mode() { ColorToken::Primary } else { ColorToken::SurfaceVariant } },
+                    animate: (bg_color = SNAPPY)
+                ) {
+                    Text (
+                        id: "hud_mode",
+                        capacity: 12,
+                        font_size: 13,
+                        text_color: ${ if t.sport_mode() { ColorToken::OnPrimary } else { ColorToken::OnSurface } },
+                        ${ if t.sport_mode() { "SPORT" } else { "STREET" } }
+                    )
+                }
             }
 
             Column (
+                id: "hud_card",
+                class: "hud_card",
                 width: Dimension::FULL,
                 grow: 1.0,
                 padding: Padding::all(16),
                 row_gap: 8,
                 justify: JustifyContent::Center,
                 bg_color: ColorToken::SurfaceVariant,
-                border: (ColorToken::Outline, 1),
-                border_radius: 12
+                border: (ColorToken::Outline, 1)
             ) {
                 Text (
                     id: "hud_rpm",
@@ -119,20 +145,28 @@ pub fn panel(t: model!(Telemetry)) {
                     text_color: ColorToken::OnSurface,
                     ${ format_args!("{} RPM", t.rpm()) }
                 )
-                Text (
-                    "Edit modules/hud.rs and run `mircc compile modules/hud.rs` to hot-reload without losing RPM.",
-                    font_size: 11,
-                    text_color: ColorToken::OnSurfaceVariant
-                )
+                View (id: "hud_pulse", width: 8, height: 4, bg_color: ColorToken::Primary) [
+                    Pulse(Tween::ease_to(Fixed::from_int(8), Fixed::from_int(104), 400).into())
+                ]
+                Stack (height: 24) {
+                    if ${ t.sport_mode() } {
+                        View (
+                            padding: Padding::hv(8, 3),
+                            bg_color: ColorToken::Surface,
+                            enter: SNAPPY.slide_px(0, 6).fade(),
+                            exit: INTERACTIVE.fade()
+                        ) [OffscreenRender::new()] {
+                            Text ("BOOST READY", font_size: 11, text_color: ColorToken::OnSurface)
+                        }
+                    }
+                }
             }
 
             Row (width: Dimension::FULL, column_gap: 10) {
                 Button (id: "btn_rev", style: BTN_PRIMARY, grow: 1.2, height: 36, "+400 RPM") on Tap {
                     t.rev_up();
                 }
-                Button (id: "btn_mode", style: BTN_NEUTRAL, grow: 1.0, height: 36, "Mode") on Tap {
-                    t.toggle_mode();
-                }
+                Button (id: "btn_mode", style: BTN_NEUTRAL, grow: 1.0, height: 36, "Mode") on Tap(select_mode::callback(t.clone()))
                 Button (id: "btn_reset", style: BTN_GHOST, grow: 1.0, height: 36, "Reset") on Tap {
                     t.reset();
                 }

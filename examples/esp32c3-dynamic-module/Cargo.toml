@@ -1,0 +1,31 @@
+[package]
+name = "mirui-esp32c3-dynamic-module"
+version = "0.0.1"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+mirui = { git = "https://github.com/W-Mai/mirui.git", default-features = false }
+mirvm = { git = "https://github.com/W-Mai/mirui.git", default-features = false, features = ["builtins"] }
+esp-hal = { version = "=1.1.0", features = ["esp32c3", "unstable"] }
+esp-println = { version = "0.14", features = ["esp32c3"] }
+esp-alloc = "0.10"
+esp-bootloader-esp-idf = { version = "0.5", features = ["esp32c3"] }
+critical-section = "1.2"
+embedded-hal = "1.0"
+
+[profile.dev.package.esp-hal]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+# To build with a sibling checkout, pass equivalent `--config` overrides.
+# [patch."https://github.com/W-Mai/mirui.git"]
+# mirui = { path = "../../../mirui" }
+# mirvm = { path = "../../../mirui/mirvm" }

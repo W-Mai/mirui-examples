@@ -31,7 +31,7 @@ Rust support is implicit — NuttX wires `apps/tools/Rust.mk` based on
 The demo strict-mode requires these to be **off**:
 - `CONFIG_FB_OVERLAY` — adds `noverlays` to `fb_videoinfo_s`
 - `CONFIG_FB_MODULEINFO` — adds 128-byte `moduleinfo` field
-- `CONFIG_FB_HWCURSOR` / `CONFIG_FB_CMAP` — extra struct mirrors not in v1
+- `CONFIG_FB_HWCURSOR` / `CONFIG_FB_CMAP` — change the framebuffer structures
 
 ## Reference board: `rv-virt:fb` under qemu-system-riscv32
 
@@ -61,6 +61,21 @@ The demo defaults to a 32 KiB task stack with `CONFIG_DEBUG_FULLOPT=y` (Cargo re
 NuttX requires nightly and the `rust-src` component. NuttX's `apps/tools/Rust.mk` supplies the `-Zbuild-std=std,panic_abort` flags. CI uses `nightly-2026-11-11` and builds both profiles for `riscv32imac-unknown-nuttx-elf`.
 
 ## Runtime checks
+
+### Dynamic panel
+
+Enable the `dynamic-module` Cargo feature to display the embedded MIRX status panel. The module installs its stylesheet and two systems, starts a bar animation on mount, and animates its color when the status button is tapped. The default build displays the Widgets demo.
+
+From the example directory, rebuild the module after editing `modules/panel.rs`.
+
+```bash
+mircc compile modules/panel.rs --name panel --out-mirx modules/panel.mirx --out-bind modules/panel.bind.rs
+cargo test --features dynamic-module
+```
+
+Pass `--features dynamic-module` to the NuttX Rust integration's Cargo build command to select the panel on device. The framework and compiler must support the same module ABI.
+
+### Widgets demo
 
 The [NuttX workflow](../../.github/workflows/nuttx-example.yml) builds and boots a fresh kernel with the example linked in each profile. The check starts `mirui` from NSH, verifies two distinct Widgets frames on the VirtIO display, and checks that the task is still running. The job records the serial log, QEMU log, and framebuffer captures.
 

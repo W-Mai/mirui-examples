@@ -7,14 +7,15 @@
 
 ## Examples
 
-- **[Desktop Dynamic Module](examples/desktop-dynamic-module/README.md)** · Published crates.io `mirui 0.59` + `mirvm 0.59` + `mircc` hot-reload host preserving exported model state across `.mirx` reloads.
+- **[Desktop Dynamic Module](examples/desktop-dynamic-module/README.md)** · WGPU dashboard with animated mode changes and live module reloads that preserve telemetry state.
 - **[ESP32-C3 Animation](examples/esp32c3-animation/)** · Gallery demos, dirty-region rendering, input timelines, curve text, effects and performance probes. [Build and flash](#esp32-c3-quick-start).
 - **[ESP32-C3 Chord Prompter](examples/esp32c3-chord-prompter/README.md)** · Browser BLE song uploads, chord prompting and beat-aligned controls.
-- **[NuttX Widgets](examples/nuttx_demo/README.md)** · Framebuffer, touch and keyboard integration with partial refresh and RGB565/RGBA8888 support. The reference target is `rv-virt:fb` with QEMU virtio-gpu.
+- **[ESP32-C3 Dynamic Module](examples/esp32c3-dynamic-module/README.md)** · Embedded MIRX with a module-defined animation system on a 160 × 80 RGB565 display.
+- **[NuttX Widgets](examples/nuttx_demo/README.md)** · Framebuffer, touch and keyboard integration with partial refresh, RGB565/RGBA8888 support and an optional MIRX status panel. The reference target is `rv-virt:fb` with QEMU virtio-gpu.
 
 ## ESP32-C3 wiring
 
-Both ESP32-C3 examples use a Super Mini and an MSP1443 ST7735S 128 × 128 SPI display. Open the diagram to zoom in.
+The Animation and Chord Prompter examples use a Super Mini and an MSP1443 ST7735S 128 × 128 SPI display. Open the diagram to zoom in.
 
 [![ESP32-C3 Super Mini to ST7735S TFT wiring diagram](assets/esp32c3-st7735s-wiring.svg)](assets/esp32c3-st7735s-wiring.svg)
 
@@ -137,7 +138,7 @@ The check requires two tick reports with completed SPI flushes. Check the physic
 
 ## Local Mirui development
 
-By default this repo pulls `mirui` and `mirui-macros` from their published git source — anyone can `git clone` and `cargo build` without a sibling mirui checkout. To work against an unpublished mirui working tree (e.g. while iterating on framework code in `../mirui`), edit the workspace-level `.cargo/config.toml` and uncomment the `paths` override at the bottom of the file. The exact paths depend on your layout; the defaults assume mirui sits next to this repo.
+Each example specifies the framework source in its `Cargo.toml`. For a local framework checkout, pass Cargo `--config` patch overrides for that source. Dynamic modules require a framework and compiler with a matching module ABI.
 
 After editing, tell git to ignore your local changes to that file so they don't get committed by accident:
 

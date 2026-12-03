@@ -16,14 +16,25 @@ lto = true
 codegen-units = 1
 opt-level = "z"
 
+[features]
+dynamic-module = ["dep:mirvm"]
+
 [dependencies]
+mirui = { git = "https://github.com/W-Mai/mirui.git", default-features = false }
+mirvm = { git = "https://github.com/W-Mai/mirui.git", default-features = false, features = ["builtins"], optional = true }
+
+[target.'cfg(target_os = "nuttx")'.dependencies]
 mirui = { git = "https://github.com/W-Mai/mirui.git", default-features = false, features = ["nuttx", "gallery"] }
 mirui-macros = { git = "https://github.com/W-Mai/mirui.git" }
 libc = { version = "0.2", default-features = false }
 nuttx = { git = "https://github.com/no1wudi/nuttx-rs.git", branch = "master" }
+
+[target.'cfg(not(target_os = "nuttx"))'.dev-dependencies]
+mirui = { git = "https://github.com/W-Mai/mirui.git", default-features = false, features = ["std"] }
 
 # Local development against a sibling mirui checkout: uncomment to build
 # against ../../../mirui instead of the git source above.
 # [patch."https://github.com/W-Mai/mirui.git"]
 # mirui = { path = "../../../mirui" }
 # mirui-macros = { path = "../../../mirui/mirui-macros" }
+# mirvm = { path = "../../../mirui/mirvm" }
