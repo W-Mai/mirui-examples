@@ -1,4 +1,4 @@
-use std::path::PathBuf;
+use std::{cell::Cell, path::PathBuf, rc::Rc};
 
 use mirui::prelude::*;
 use mirui::render::wgpu::WgpuRendererFactory;
@@ -11,38 +11,38 @@ mod hud_bind;
 
 const INITIAL_HUD_MIRX: &[u8] = include_bytes!("../modules/hud.mirx");
 
-fn build_module_plugin(mirx_path: PathBuf) -> ModuleResourcesPlugin {
-    let loader_path = mirx_path.clone();
+fn build_module_plugin(mirx_path: PathBuf, reloaded: Rc<Cell<bool>>) -> ModuleResourcesPlugin {
     ModuleResourcesPlugin::new()
-        .with_byte_loader(move |token| {
-            if token == hud_bind::MODULE_NAME {
-                let bytes =
-                    std::fs::read(&loader_path).unwrap_or_else(|_| INITIAL_HUD_MIRX.to_vec());
-                Some(Ok::<Vec<u8>, std::convert::Infallible>(bytes))
-            } else {
-                None
-            }
-        })
-        .watch_file(hud_bind::MODULE_NAME, mirx_path)
-        .on_sync(|ev| {
+        .with_watched_file_fallback(hud_bind::MODULE_NAME, mirx_path, INITIAL_HUD_MIRX)
+        .on_sync(move |ev| {
             eprintln!("[mirvm] {ev:?}");
+            if ev.token == hud_bind::MODULE_NAME && ev.is_reload && ev.error.is_none() {
+                reloaded.set(true);
+            }
         })
 }
 
 fn main() {
     let mirx_path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("modules/hud.mirx");
+    let hud_reloaded = Rc::new(Cell::new(false));
     let backend =
         WgpuSurface::new("mirui dynamic module", 520, 320).expect("WGPU initialization failed");
     let mut app = App::with_factory(backend, WgpuRendererFactory::new());
     app.with_default_widgets()
         .with_default_systems()
-        .add_plugin(build_module_plugin(mirx_path));
+        .add_plugin(build_module_plugin(mirx_path, Rc::clone(&hud_reloaded)));
 
     app.install_module(hud_bind::MODULE_NAME)
         .expect("install HUD");
     let root = app.spawn_root().id();
     app.compose(root, hud_bind::panel());
-    app.run();
+    while !app.tick() {
+        if hud_reloaded.replace(false)
+            && let Err(err) = app.install_module(hud_bind::MODULE_NAME)
+        {
+            eprintln!("[mirvm] reinstall HUD failed: {err:?}");
+        }
+    }
 }
 
 #[cfg(test)]
@@ -55,10 +55,9 @@ mod tests {
         let mut app = App::headless(480, 320);
         app.with_default_widgets()
             .with_default_systems()
-            .add_plugin(ModuleResourcesPlugin::new().with_byte_loader(|token| {
-                (token == hud_bind::MODULE_NAME)
-                    .then(|| Ok::<_, std::convert::Infallible>(INITIAL_HUD_MIRX.to_vec()))
-            }));
+            .add_plugin(
+                ModuleResourcesPlugin::new().with_mirx(hud_bind::MODULE_NAME, INITIAL_HUD_MIRX),
+            );
         app.add_resource(MonoClock::manual(0));
 
         let system_count = app.systems.iter().count();

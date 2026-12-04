@@ -21,7 +21,7 @@ While the desktop app is running, edit `modules/hud.rs` and recompile it from th
 mircc compile modules/hud.rs --name hud --out-mirx modules/hud.mirx --out-bind modules/hud.bind.rs
 ```
 
-`ModuleResourcesPlugin::watch_file` reloads the UI while preserving `Telemetry` state. Rebuild the desktop host after changing any exports used through the generated bindings.
+`ModuleResourcesPlugin::with_watched_file_fallback` reloads the UI while preserving `Telemetry` state. Rebuild the desktop host after changing any exports used through the generated bindings.
 
 ## Headless Verification
 
