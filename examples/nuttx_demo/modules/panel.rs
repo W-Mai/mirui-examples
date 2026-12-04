@@ -1,4 +1,7 @@
+use mirui::anim::SNAPPY;
+use mirui::app::Setup;
 use mirui::prelude::*;
+use mirui::ui::widgets::{Button, Text, TransformOrigin};
 
 #[model(export)]
 pub struct Status {

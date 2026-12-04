@@ -1,4 +1,7 @@
+use mirui::anim::{SNAPPY, Tween};
+use mirui::app::Setup;
 use mirui::prelude::*;
+use mirui::ui::widgets::{Text, TransformOrigin};
 
 #[model(export)]
 pub struct Status {

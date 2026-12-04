@@ -1,4 +1,8 @@
+use mirui::anim::{INTERACTIVE, SNAPPY, Tween};
+use mirui::app::Setup;
 use mirui::prelude::*;
+use mirui::ui::OffscreenRender;
+use mirui::ui::widgets::{Button, Text, TransformOrigin};
 
 const BTN_PRIMARY: StylePreset<Button> = style! {
     normal_color: ColorToken::Primary,
@@ -76,7 +80,7 @@ pub fn setup(app: &mut Setup<'_>) {
 }
 
 #[compose(export)]
-pub fn panel(t: model!(Telemetry)) {
+pub fn panel(t: model!(Telemetry)) -> Entity {
     ui! {
         Column (
             id: "hud_root",
