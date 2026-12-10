@@ -1287,14 +1287,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
+name = "miril"
+version = "0.61.0"
+source = "git+https://github.com/W-Mai/mirui.git#7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd"
+dependencies = [
+ "mirui-schema",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+ "xrune",
+]
+
+[[package]]
 name = "mirui"
-version = "0.58.0"
-source = "git+https://github.com/W-Mai/mirui.git#b169f7632427454b8b171a90d9e390faa9443b8f"
+version = "0.61.0"
+source = "git+https://github.com/W-Mai/mirui.git#7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd"
 dependencies = [
  "critical-section",
  "hashbrown 0.15.5",
  "libm",
  "mirui-macros",
+ "mirui-schema",
  "mirx",
  "rustc-hash",
  "textflow-rs",
@@ -1322,9 +1335,11 @@ dependencies = [
 
 [[package]]
 name = "mirui-macros"
-version = "0.58.0"
-source = "git+https://github.com/W-Mai/mirui.git#b169f7632427454b8b171a90d9e390faa9443b8f"
+version = "0.61.0"
+source = "git+https://github.com/W-Mai/mirui.git#7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd"
 dependencies = [
+ "miril",
+ "mirui-schema",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -1332,9 +1347,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "mirui-schema"
+version = "0.61.0"
+source = "git+https://github.com/W-Mai/mirui.git#7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd"
+
+[[package]]
 name = "mirx"
-version = "0.58.0"
-source = "git+https://github.com/W-Mai/mirui.git#b169f7632427454b8b171a90d9e390faa9443b8f"
+version = "0.61.0"
+source = "git+https://github.com/W-Mai/mirui.git#7c8a92f46dabf39db7ef1d0f1b734584ad7d9cbd"
 dependencies = [
  "ttf-parser",
  "wide",
