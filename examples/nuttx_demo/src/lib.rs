@@ -8,7 +8,6 @@ mod color_probe;
 mod lite;
 mod widgets;
 
-use mirui::app::App;
 use mirui::surface::nuttx::{NuttxConfig, NuttxFbSurface};
 
 #[unsafe(no_mangle)]
@@ -20,8 +19,8 @@ pub extern "C" fn mirui_main(_argc: i32, _argv: *const *const u8) -> i32 {
             return 1;
         }
     };
-    let mut app = App::new(backend);
-    app.with_default_widgets().with_default_systems();
+    let mut app = mirui::gallery::demos::widgets::app_builder(backend).build();
+    app.with_default_systems();
     widgets::build(&mut app);
     app.run();
     0

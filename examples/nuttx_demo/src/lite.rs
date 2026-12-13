@@ -78,7 +78,7 @@ fn controls() {
             View (height: 6)
             View (bg_color: ColorToken::SurfaceVariant, height: 8, border_radius: 4) [
                 ProgressBar {
-                    value: 0.4,
+                    value: Fixed::from_ratio(2, 5),
                     ..ProgressBar::default()
                 },
             ]
