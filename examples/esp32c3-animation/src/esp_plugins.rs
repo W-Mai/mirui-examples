@@ -31,7 +31,7 @@ where
 {
     fn build(&mut self, app: &mut App<B, F>) {
         mirui::core::time::set_clock(esp_clock_ns);
-        app.world.insert_resource(MonoClock::from_time_source());
+        app.add_resource(MonoClock::from_time_source());
     }
 }
 

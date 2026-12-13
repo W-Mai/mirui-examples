@@ -292,13 +292,12 @@ fn run_normal() -> ! {
         #[cfg(feature = "demo-threebody")]
         let backend = backend.with_redraw_strategy(mirui::surface::RedrawStrategy::BoundingBox);
 
-        let mut app = App::new(backend);
-        if cfg!(feature = "full-widgets") {
-            app.with_default_widgets();
-        } else {
-            app.with_widget(mirui::ui::style_view::view())
-                .with_widget(mirui::ui::widgets::image::view());
-        }
+        let config = mirui::app::AppConfig::mcu_standard();
+        #[cfg(feature = "demo-widgets")]
+        let config = config.with_offscreen_pool_budget(32 * 1024);
+        #[cfg(feature = "demo-effects")]
+        let config = config.with_offscreen_pool_budget(8 * 1024);
+        let mut app = App::builder(backend).with_config(config).build();
         app.with_default_systems();
 
         // SystimerClockPlugin populates MonoClock; gallery demos read it
@@ -390,7 +389,6 @@ fn run_normal() -> ! {
         {
             use mirui::gallery::demos::widgets;
             app.add_plugin(mirui::app::plugins::InputFeedbackPlugin::default());
-            app.with_offscreen_pool_budget(32 * 1024);
             let parent = app.spawn_root().id();
             widgets::install(&mut app, parent, true);
         }
@@ -414,7 +412,6 @@ fn run_normal() -> ! {
             use mirui::gallery::demos::effect_glass;
             app.add_system(effect_glass::GlassX::system());
             app.add_system(effect_glass::GaussRadius::system());
-            app.with_offscreen_pool_budget(8 * 1024);
             let parent = app.spawn_root().id();
             app.compose(parent, effect_glass::build_widgets());
         }

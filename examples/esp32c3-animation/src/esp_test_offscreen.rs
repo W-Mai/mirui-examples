@@ -51,9 +51,13 @@ fn build_form_app() -> (TestApp, Entity, Entity, Entity) {
         ColorFormat::RGB565Swapped,
         ignore_flush as fn(&[u8], PhysicalRect),
     );
-    let mut app = App::new(surface);
-    app.with_default_widgets()
-        .with_offscreen_pool_budget(64 * 1024);
+    let mut app = App::builder(surface)
+        .with_config(mirui::app::AppConfig::mcu_standard().with_offscreen_pool_budget(64 * 1024))
+        .build();
+    app.with_widget(mirui::ui::widgets::text::view())
+        .with_widget(mirui::ui::widgets::switch::view())
+        .with_widget(mirui::ui::widgets::slider::view())
+        .with_widget(mirui::ui::widgets::progress_bar::view());
     let world = &mut app.world;
 
     let form_page = spawn_styled(
