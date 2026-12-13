@@ -55,8 +55,10 @@ pub async fn run(p: esp_hal::peripherals::Peripherals) {
             }
         },
     );
-    let mut app = App::new(surface);
-    app.with_default_widgets().with_default_systems();
+    let mut app = mirui::gallery::demos::chord_prompter::app_builder(surface)
+        .with_config(AppConfig::mcu_standard())
+        .build();
+    app.with_default_systems();
     mirui::core::time::set_clock(clock);
     app.add_resource(MonoClock::from_time_source());
     let root = app.spawn_root().id();
