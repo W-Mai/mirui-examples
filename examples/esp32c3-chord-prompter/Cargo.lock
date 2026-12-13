@@ -1289,7 +1289,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 [[package]]
 name = "miril"
 version = "0.61.2"
-source = "git+https://github.com/W-Mai/mirui.git#26dabb82180c3a22c7e355cf7017f37ff17fc194"
+source = "git+https://github.com/W-Mai/mirui.git#5127e819da325f5310826d96f30d21dfe5926a07"
 dependencies = [
  "mirui-schema",
  "proc-macro2",
@@ -1301,7 +1301,7 @@ dependencies = [
 [[package]]
 name = "mirui"
 version = "0.61.2"
-source = "git+https://github.com/W-Mai/mirui.git#26dabb82180c3a22c7e355cf7017f37ff17fc194"
+source = "git+https://github.com/W-Mai/mirui.git#5127e819da325f5310826d96f30d21dfe5926a07"
 dependencies = [
  "critical-section",
  "hashbrown 0.15.5",
@@ -1336,7 +1336,7 @@ dependencies = [
 [[package]]
 name = "mirui-macros"
 version = "0.61.2"
-source = "git+https://github.com/W-Mai/mirui.git#26dabb82180c3a22c7e355cf7017f37ff17fc194"
+source = "git+https://github.com/W-Mai/mirui.git#5127e819da325f5310826d96f30d21dfe5926a07"
 dependencies = [
  "miril",
  "mirui-schema",
@@ -1349,12 +1349,12 @@ dependencies = [
 [[package]]
 name = "mirui-schema"
 version = "0.61.2"
-source = "git+https://github.com/W-Mai/mirui.git#26dabb82180c3a22c7e355cf7017f37ff17fc194"
+source = "git+https://github.com/W-Mai/mirui.git#5127e819da325f5310826d96f30d21dfe5926a07"
 
 [[package]]
 name = "mirx"
 version = "0.61.2"
-source = "git+https://github.com/W-Mai/mirui.git#26dabb82180c3a22c7e355cf7017f37ff17fc194"
+source = "git+https://github.com/W-Mai/mirui.git#5127e819da325f5310826d96f30d21dfe5926a07"
 dependencies = [
  "ttf-parser",
  "wide",
