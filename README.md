@@ -8,6 +8,7 @@
 ## Examples
 
 - **[Desktop Dynamic Module](examples/desktop-dynamic-module/README.md)** · WGPU dashboard with animated mode changes and live module reloads that preserve telemetry state.
+- **[Desktop Live Link](examples/desktop-live-link/README.md)** · `mirui-live` TCP COBS hot-reload and bidirectional layout/model mirroring between `HostClient` and `LiveHost`.
 - **[ESP32-C3 Animation](examples/esp32c3-animation/)** · Gallery demos, dirty-region rendering, input timelines, curve text, effects and performance probes. [Build and flash](#esp32-c3-quick-start).
 - **[ESP32-C3 Chord Prompter](examples/esp32c3-chord-prompter/README.md)** · Browser BLE song uploads, chord prompting and beat-aligned controls.
 - **[ESP32-C3 Dynamic Module](examples/esp32c3-dynamic-module/README.md)** · Embedded MIRX with a module-defined animation system on a 160 × 80 RGB565 display.

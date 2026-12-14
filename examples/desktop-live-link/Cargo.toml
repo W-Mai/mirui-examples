@@ -1,0 +1,13 @@
+[package]
+name = "mirui-desktop-live-link"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+mirui = { version = "0.61", default-features = false, features = ["std"] }
+mirvm = { version = "0.61", features = ["std"] }
+mirui-live = { version = "0.61", features = ["device", "host"] }
+mircc = { version = "0.61", default-features = false }

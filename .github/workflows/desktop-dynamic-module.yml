@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - "examples/desktop-dynamic-module/**"
+      - "examples/desktop-live-link/**"
       - ".github/workflows/desktop-dynamic-module.yml"
   pull_request:
     paths:
       - "examples/desktop-dynamic-module/**"
+      - "examples/desktop-live-link/**"
       - ".github/workflows/desktop-dynamic-module.yml"
   workflow_dispatch:
 
@@ -28,4 +30,16 @@ jobs:
         run: cargo test --locked
       - name: Check formatting
         working-directory: examples/desktop-dynamic-module
+        run: cargo fmt --all --check
+
+  desktop-live-link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run TCP live-link hot-reload & mirror test
+        working-directory: examples/desktop-live-link
+        run: cargo test --locked
+      - name: Check formatting
+        working-directory: examples/desktop-live-link
         run: cargo fmt --all --check
