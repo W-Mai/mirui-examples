@@ -2,7 +2,7 @@
 
 A WGPU dashboard with an RPM counter and Street and Sport modes. The module installer registers a card stylesheet and a Pulse animation system. Changing modes animates the badge color and shows or hides the boost banner.
 
-Use framework crates and a `mircc` compiler that support the same module ABI. The manifest pins the framework crates to the 0.59 series.
+Use framework crates and a `mircc` compiler that support the same module ABI. The manifest pins the framework crates to the 0.61 series.
 
 ## Run
 
