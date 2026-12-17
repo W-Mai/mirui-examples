@@ -100,7 +100,7 @@ pub fn panel(t: model!(Telemetry)) -> Entity {
                 width: Dimension::FULL,
                 justify: JustifyContent::SpaceBetween,
                 align: AlignItems::Center
-            ) [TransformOrigin::CENTRE] {
+            ) [TransformOrigin::CENTER] {
                 Text (
                     id: "hud_title",
                     "MIRVM HOT-RELOAD HUD",

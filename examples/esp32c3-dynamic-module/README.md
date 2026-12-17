@@ -30,7 +30,7 @@ The framework checkout must support `ModuleHandle` and the module installer. Set
 Use a `mircc` that matches the framework's module ABI.
 
 ```sh
-mircc compile modules/panel.rs --name panel --out-mirx modules/panel.mirx --out-bind modules/panel.bind.rs
+mircc modules/panel.rs --name panel -o modules/panel.mirx --bind modules/panel.bind.rs
 cargo build --release
 ```
 

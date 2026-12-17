@@ -129,7 +129,7 @@ fn run_tcp_live_session() -> SessionSummary {
         );
 
         let mut app = App::headless(160, 120);
-        app.with_default_widgets().with_default_systems();
+        app.with_default_systems();
         app.add_resource(MonoClock::manual(0));
 
         let mut limits = LiveLimits::desktop();

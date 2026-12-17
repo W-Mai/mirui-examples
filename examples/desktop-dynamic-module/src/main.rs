@@ -27,9 +27,10 @@ fn main() {
     let hud_reloaded = Rc::new(Cell::new(false));
     let backend =
         WgpuSurface::new("mirui dynamic module", 520, 320).expect("WGPU initialization failed");
-    let mut app = App::with_factory(backend, WgpuRendererFactory::new());
-    app.with_default_widgets()
-        .with_default_systems()
+    let mut app = App::builder(backend)
+        .with_factory(WgpuRendererFactory::new())
+        .build();
+    app.with_default_systems()
         .add_plugin(build_module_plugin(mirx_path, Rc::clone(&hud_reloaded)));
 
     app.install_module(hud_bind::MODULE_NAME)
@@ -53,11 +54,9 @@ mod tests {
     #[test]
     fn headless_mounts_and_hot_reloads_preserving_model_state() -> Result<(), mirvm::VmError> {
         let mut app = App::headless(480, 320);
-        app.with_default_widgets()
-            .with_default_systems()
-            .add_plugin(
-                ModuleResourcesPlugin::new().with_mirx(hud_bind::MODULE_NAME, INITIAL_HUD_MIRX),
-            );
+        app.with_default_systems().add_plugin(
+            ModuleResourcesPlugin::new().with_mirx(hud_bind::MODULE_NAME, INITIAL_HUD_MIRX),
+        );
         app.add_resource(MonoClock::manual(0));
 
         let system_count = app.systems.iter().count();

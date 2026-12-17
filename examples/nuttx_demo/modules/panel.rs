@@ -55,7 +55,7 @@ pub fn panel(status: model!(Status)) -> Entity {
             gap: 8,
             bg_color: ColorToken::SurfaceVariant
         ) [
-            TransformOrigin::CENTRE,
+            TransformOrigin::CENTER,
         ] {
             Text (font_size: 16, text_color: ColorToken::OnSurface, "NuttX module")
             View (

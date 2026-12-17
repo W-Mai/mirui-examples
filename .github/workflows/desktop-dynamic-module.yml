@@ -24,7 +24,7 @@ jobs:
         run: cargo install mircc --locked
       - name: Compile module with mircc
         working-directory: examples/desktop-dynamic-module
-        run: mircc compile modules/hud.rs
+        run: mircc modules/hud.rs
       - name: Run headless mount & hot-reload test
         working-directory: examples/desktop-dynamic-module
         run: cargo test --locked

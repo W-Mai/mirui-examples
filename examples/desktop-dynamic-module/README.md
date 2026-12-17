@@ -2,7 +2,7 @@
 
 A WGPU dashboard with an RPM counter and Street and Sport modes. The module installer registers a card stylesheet and a Pulse animation system. Changing modes animates the badge color and shows or hides the boost banner.
 
-Use framework crates and a `mircc` compiler that support the same module ABI. The manifest pins the framework crates to the 0.61 series.
+Use framework crates and a `mircc` compiler that support the same module ABI. The manifest pins the framework crates to the 0.62 series.
 
 ## Run
 
@@ -18,7 +18,7 @@ cargo run
 While the desktop app is running, edit `modules/hud.rs` and recompile it from the example directory.
 
 ```bash
-mircc compile modules/hud.rs --name hud --out-mirx modules/hud.mirx --out-bind modules/hud.bind.rs
+mircc modules/hud.rs --name hud -o modules/hud.mirx --bind modules/hud.bind.rs
 ```
 
 `ModuleResourcesPlugin::with_watched_file_fallback` reloads the UI while preserving `Telemetry` state. Rebuild the desktop host after changing any exports used through the generated bindings.

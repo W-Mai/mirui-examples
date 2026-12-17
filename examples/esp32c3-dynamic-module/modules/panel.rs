@@ -39,7 +39,7 @@ pub fn panel(status: model!(Status)) -> Entity {
             gap: 5,
             bg_color: ColorToken::SurfaceVariant
         ) [
-            TransformOrigin::CENTRE,
+            TransformOrigin::CENTER,
         ] {
             Text (font_size: 14, text_color: ColorToken::OnSurface, "Module status")
             Text (

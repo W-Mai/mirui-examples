@@ -1288,8 +1288,8 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "miril"
-version = "0.61.2"
-source = "git+https://github.com/W-Mai/mirui.git#5127e819da325f5310826d96f30d21dfe5926a07"
+version = "0.62.0"
+source = "git+https://github.com/W-Mai/mirui.git#0a8092fb119ec3f5f61f753465819d352539a6b1"
 dependencies = [
  "mirui-schema",
  "proc-macro2",
@@ -1300,8 +1300,8 @@ dependencies = [
 
 [[package]]
 name = "mirui"
-version = "0.61.2"
-source = "git+https://github.com/W-Mai/mirui.git#5127e819da325f5310826d96f30d21dfe5926a07"
+version = "0.62.0"
+source = "git+https://github.com/W-Mai/mirui.git#0a8092fb119ec3f5f61f753465819d352539a6b1"
 dependencies = [
  "critical-section",
  "hashbrown 0.15.5",
@@ -1335,8 +1335,8 @@ dependencies = [
 
 [[package]]
 name = "mirui-macros"
-version = "0.61.2"
-source = "git+https://github.com/W-Mai/mirui.git#5127e819da325f5310826d96f30d21dfe5926a07"
+version = "0.62.0"
+source = "git+https://github.com/W-Mai/mirui.git#0a8092fb119ec3f5f61f753465819d352539a6b1"
 dependencies = [
  "miril",
  "mirui-schema",
@@ -1348,13 +1348,13 @@ dependencies = [
 
 [[package]]
 name = "mirui-schema"
-version = "0.61.2"
-source = "git+https://github.com/W-Mai/mirui.git#5127e819da325f5310826d96f30d21dfe5926a07"
+version = "0.62.0"
+source = "git+https://github.com/W-Mai/mirui.git#0a8092fb119ec3f5f61f753465819d352539a6b1"
 
 [[package]]
 name = "mirx"
-version = "0.61.2"
-source = "git+https://github.com/W-Mai/mirui.git#5127e819da325f5310826d96f30d21dfe5926a07"
+version = "0.62.0"
+source = "git+https://github.com/W-Mai/mirui.git#0a8092fb119ec3f5f61f753465819d352539a6b1"
 dependencies = [
  "ttf-parser",
  "wide",
@@ -2149,9 +2149,9 @@ dependencies = [
 
 [[package]]
 name = "xrune"
-version = "1.10.1"
+version = "1.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3c355b622f82128981c4abcac90314a31fce69264b1b638f66089c0d8bdffb26"
+checksum = "5fc54d427aee03315bb81c15af990a822fa8aae55c0ae76cebeebba386bc172c"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2162,9 +2162,9 @@ dependencies = [
 
 [[package]]
 name = "xrune-incant"
-version = "1.10.1"
+version = "1.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f2ff37aae417592f1251b99e9f2f120e28f25e634b504a5d08afd947f3a893f1"
+checksum = "caf091d22a9b15c256d9d1f832e631d4f74fe87ee265cd2100baba8668082d19"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2174,9 +2174,9 @@ dependencies = [
 
 [[package]]
 name = "xrune-nexus"
-version = "1.10.1"
+version = "1.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3657866c7e4d4765c0724b18d5eaefe1cc8ffdb1042b3a16c6c4900c7df44095"
+checksum = "27c519f705a889c26c8837f6057f3c68245a1039f598df5b6c61001df13614e0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2186,9 +2186,9 @@ dependencies = [
 
 [[package]]
 name = "xrune-sigil"
-version = "1.10.1"
+version = "1.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "af01a10f5ea01a93ef4d9688d09153defa7555ec6914c7fa0172c4d5b68b4a9d"
+checksum = "6cb102ca125c41b9edac2138cc35e3fcebd08f77050b1afafaee8d851876d9a3"
 dependencies = [
  "proc-macro2",
  "quote",

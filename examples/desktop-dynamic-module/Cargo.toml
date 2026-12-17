@@ -5,5 +5,5 @@ edition = "2024"
 publish = false
 
 [dependencies]
-mirui = { version = "0.61", features = ["wgpu"] }
-mirvm = { version = "0.61", features = ["std"] }
+mirui = { version = "0.62", features = ["wgpu"] }
+mirvm = { version = "0.62", features = ["std"] }

@@ -30,7 +30,7 @@ pub extern "C" fn mirui_main(_argc: i32, _argv: *const *const u8) -> i32 {
     #[cfg(feature = "dynamic-module")]
     let mut app = {
         let mut app = App::new(backend);
-        app.with_default_widgets().with_default_systems();
+        app.with_default_systems();
         dynamic_module::build(&mut app);
         app
     };

@@ -27,7 +27,7 @@ mod tests {
     #[test]
     fn embedded_panel_installs_animates_and_renders() {
         let mut app = App::headless(160, 80);
-        app.with_default_widgets().with_default_systems();
+        app.with_default_systems();
         app.add_resource(MonoClock::manual(0));
         build(&mut app);
         app.step();

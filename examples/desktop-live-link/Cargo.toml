@@ -7,7 +7,7 @@ publish = false
 [workspace]
 
 [dependencies]
-mirui = { version = "0.61", default-features = false, features = ["std"] }
-mirvm = { version = "0.61", features = ["std"] }
-mirui-live = { version = "0.61", features = ["device", "host"] }
-mircc = { version = "0.61", default-features = false }
+mirui = { version = "0.62", default-features = false, features = ["std"] }
+mirvm = { version = "0.62", features = ["std"] }
+mirui-live = { version = "0.62", features = ["device", "host"] }
+mircc = { version = "0.62", default-features = false }

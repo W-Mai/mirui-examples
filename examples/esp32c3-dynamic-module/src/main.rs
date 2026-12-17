@@ -46,7 +46,7 @@ fn main() -> ! {
     );
     mirui::core::time::set_clock(clock_ns);
     let mut app = App::new(surface);
-    app.with_default_widgets().with_default_systems();
+    app.with_default_systems();
     app.add_resource(MonoClock::from_time_source());
     let module = mirvm::Module::from_mirx(PANEL_MIRX).expect("valid panel MIRX");
     let panel = app.load_module(&module).expect("load panel");

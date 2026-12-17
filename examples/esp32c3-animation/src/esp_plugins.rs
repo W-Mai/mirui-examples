@@ -57,9 +57,9 @@ pub fn esp_perf_sink(report: FpsSummary<'_>) {
             "[perf] {:?} operations {} | wall {:?}ns | rate {:?}/s | CPU {:?}ns | display rate unavailable",
             operation.operation,
             operation.count,
-            operation.wall_nanos(),
+            operation.wall_ns(),
             rate,
-            operation.thread_cpu_nanos(),
+            operation.thread_cpu_ns(),
         );
         for phase in [
             mirui::ecs::FramePhase::Input,
@@ -69,7 +69,7 @@ pub fn esp_perf_sink(report: FpsSummary<'_>) {
             mirui::ecs::FramePhase::Flush,
             mirui::ecs::FramePhase::SeedPrev,
         ] {
-            if let Some(ns) = operation.phase_nanos(phase) {
+            if let Some(ns) = operation.phase_ns(phase) {
                 esp_println::println!(
                     "[phase] {:?} {}ns samples={}",
                     phase,
@@ -85,11 +85,11 @@ pub fn esp_perf_sink(report: FpsSummary<'_>) {
             esp_println::println!(
                 "[perf] phase budget count={} avg={}ns min={}ns max={}ns p99={}ns jitter={}ns",
                 stats.count,
-                stats.avg_nanos,
-                stats.min_nanos,
-                stats.max_nanos,
-                stats.p99_nanos,
-                stats.jitter_nanos(),
+                stats.avg_ns,
+                stats.min_ns,
+                stats.max_ns,
+                stats.p99_ns,
+                stats.jitter_ns(),
             );
         }
     }

@@ -69,7 +69,7 @@ Enable the `dynamic-module` Cargo feature to display the embedded MIRX status pa
 From the example directory, rebuild the module after editing `modules/panel.rs`.
 
 ```bash
-mircc compile modules/panel.rs --name panel --out-mirx modules/panel.mirx --out-bind modules/panel.bind.rs
+mircc modules/panel.rs --name panel -o modules/panel.mirx --bind modules/panel.bind.rs
 cargo test --features dynamic-module
 ```
 

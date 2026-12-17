@@ -99,9 +99,9 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "mircc"
-version = "0.61.2"
+version = "0.62.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e6be34ffa4d03ed6d029b97f4f6fc56a5c6ff0f6241f68affa095f877bccabe6"
+checksum = "8162959443b0754f3fc4bd4e58d739d5a2a14a8fb21aeac4f0cef27f28255a31"
 dependencies = [
  "miril",
  "mirui",
@@ -110,13 +110,14 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+ "xrune-fmt",
 ]
 
 [[package]]
 name = "miril"
-version = "0.61.2"
+version = "0.62.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9d829b89dff43c64e4b2ee2fe9895df2616b64014f4a42817576c483902953df"
+checksum = "18239bac4ea341074a758c2feeeb7d0df5788a735ad4a7e524edd2610da06964"
 dependencies = [
  "mirui-schema",
  "proc-macro2",
@@ -127,9 +128,9 @@ dependencies = [
 
 [[package]]
 name = "mirui"
-version = "0.61.2"
+version = "0.62.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2fcdadd26177cc09a709290315e2ffec2675c66834e64d947111424fb3a5fdc"
+checksum = "f983f2e3983e237fb95fa26aeaab731966678bd4ed825d6f72093c11795be137"
 dependencies = [
  "critical-section",
  "hashbrown",
@@ -155,10 +156,11 @@ dependencies = [
 
 [[package]]
 name = "mirui-live"
-version = "0.61.2"
+version = "0.62.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "47cc2364f960037150e66264655f4617475f8e324af87b5caccf364e6b84a0f6"
+checksum = "dbb35445ae814e4745790c27df0224fa530dd17dcb8aac8b770cef69b3b70f04"
 dependencies = [
+ "critical-section",
  "libc",
  "mirui",
  "mirui-schema",
@@ -167,9 +169,9 @@ dependencies = [
 
 [[package]]
 name = "mirui-macros"
-version = "0.61.2"
+version = "0.62.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e98e77d4b7c961bc434265bf01f2a11787c7a7d815607d2db036c64e188e123"
+checksum = "f744980bf73642e54a36e8bec10978560ccc71bbfda3e2df79105f1713c45efc"
 dependencies = [
  "miril",
  "mirui-schema",
@@ -181,15 +183,15 @@ dependencies = [
 
 [[package]]
 name = "mirui-schema"
-version = "0.61.2"
+version = "0.62.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7b4f6392dde5d4f7c613ecd57458373b9a3baa1807dacc34f9f0c6f5b5a9c0d"
+checksum = "6ce9bc6b7584149babe7f6fe4f5ed324f47e56cd41de7b5a2fe973250232d45a"
 
 [[package]]
 name = "mirvm"
-version = "0.61.2"
+version = "0.62.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5ff1df20cf869fbee01b686ca533cf704bd19090779d0e5c0233ecd9b01f9cc2"
+checksum = "10fcb9ec4c0f612e29c7a6bd5379c5392f30faf1a13f072847f821ee63542539"
 dependencies = [
  "critical-section",
  "libm",
@@ -200,9 +202,9 @@ dependencies = [
 
 [[package]]
 name = "mirx"
-version = "0.61.2"
+version = "0.62.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "593e9b70dd89b3bde2cc69d956a3b8b5e584f0801afe317e5dfe9b239eb83187"
+checksum = "16ccf5c5cfbe9c49ebc2dc9c520152b5d0ce48b49e36978eb714e369ac867a4d"
 dependencies = [
  "ttf-parser",
  "wide",
@@ -213,6 +215,16 @@ name = "pin-project-lite"
 version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+
+[[package]]
+name = "prettyplease"
+version = "0.2.37"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
+dependencies = [
+ "proc-macro2",
+ "syn 2.0.119",
+]
 
 [[package]]
 name = "proc-macro2"
@@ -234,9 +246,9 @@ dependencies = [
 
 [[package]]
 name = "rustc-hash"
-version = "2.1.4"
+version = "2.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"
+checksum = "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
 
 [[package]]
 name = "rustversion"
@@ -383,9 +395,9 @@ dependencies = [
 
 [[package]]
 name = "xrune"
-version = "1.10.1"
+version = "1.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3c355b622f82128981c4abcac90314a31fce69264b1b638f66089c0d8bdffb26"
+checksum = "5fc54d427aee03315bb81c15af990a822fa8aae55c0ae76cebeebba386bc172c"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -395,10 +407,23 @@ dependencies = [
 ]
 
 [[package]]
-name = "xrune-incant"
-version = "1.10.1"
+name = "xrune-fmt"
+version = "1.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f2ff37aae417592f1251b99e9f2f120e28f25e634b504a5d08afd947f3a893f1"
+checksum = "0d6dce696ab0593f8a739b5ce0052bffb9c8e8f8361610fe5cdb095534148658"
+dependencies = [
+ "prettyplease",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+ "xrune-nexus",
+]
+
+[[package]]
+name = "xrune-incant"
+version = "1.11.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "caf091d22a9b15c256d9d1f832e631d4f74fe87ee265cd2100baba8668082d19"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -408,9 +433,9 @@ dependencies = [
 
 [[package]]
 name = "xrune-nexus"
-version = "1.10.1"
+version = "1.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3657866c7e4d4765c0724b18d5eaefe1cc8ffdb1042b3a16c6c4900c7df44095"
+checksum = "27c519f705a889c26c8837f6057f3c68245a1039f598df5b6c61001df13614e0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -420,9 +445,9 @@ dependencies = [
 
 [[package]]
 name = "xrune-sigil"
-version = "1.10.1"
+version = "1.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "af01a10f5ea01a93ef4d9688d09153defa7555ec6914c7fa0172c4d5b68b4a9d"
+checksum = "6cb102ca125c41b9edac2138cc35e3fcebd08f77050b1afafaee8d851876d9a3"
 dependencies = [
  "proc-macro2",
  "quote",
