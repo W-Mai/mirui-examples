@@ -37,7 +37,7 @@ fn add_child(world: &mut World, parent: Entity, child: Entity) {
 }
 
 fn spawn_styled(world: &mut World, parent: Option<Entity>, style: Style) -> Entity {
-    let e = world.spawn((Widget, style));
+    let e = world.spawn((Widget::default(), style));
     if let Some(p) = parent {
         add_child(world, p, e);
     }
